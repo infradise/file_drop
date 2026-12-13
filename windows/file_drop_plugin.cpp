@@ -555,9 +555,13 @@ class FileDropPlugin final : public flutter::Plugin {
   FileDropPlugin& operator=(const FileDropPlugin&) = delete;
 
   ~FileDropPlugin() override {
-    if (channel_) {
-      channel_->SetMethodCallHandler(nullptr);
-    }
+    // Do not unregister the method call handler here. Plugins are destroyed
+    // from FlutterWindowsEngine::Stop(), after ~FlutterWindowsEngine() has
+    // already detached the engine from the messenger
+    // (messenger_->SetEngine(nullptr)). SetMethodCallHandler(nullptr) would
+    // reach FlutterDesktopMessengerSetCallback with a null engine and crash
+    // when the window is closed. The engine discards every handler when it
+    // shuts down, so there is nothing left to unregister.
     if (drop_target_ != nullptr) {
       drop_target_->Revoke();
       drop_target_->Release();
