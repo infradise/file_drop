@@ -104,7 +104,7 @@ class _FileDropHomePageState extends State<FileDropHomePage> {
   Future<void> _chooseSaveFile() async {
     final sampleBytes = Uint8List.fromList(
       utf8.encode(
-        'file_drop v1.0.0 sample export\nCopyright 2026 Infradise Inc.\n',
+        'file_drop v1.0.2 sample export\n',
       ),
     );
     final savedDestination = await saveFile(

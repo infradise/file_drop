@@ -50,7 +50,7 @@ Adding both `file_selector` and `desktop_drop` to a Flutter project pulls in a c
 
 ```yaml
 dependencies:
-  file_drop: ^1.0.1
+  file_drop: ^1.0.2
 ```
 
 ## 1-Line Drop-in Migration

@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'file_drop'
-  s.version          = '1.0.0'
+  s.version          = '1.0.2'
   s.summary          = 'Zero-dependency file selector and drag-and-drop plugin for Flutter.'
   s.description      = <<-DESC
 Unified native file/directory selector dialogs and window drag-and-drop destination for Flutter across Android, iOS, Linux, macOS, Windows, and Web with zero external dependencies.

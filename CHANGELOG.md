@@ -1,3 +1,7 @@
+## 1.0.2
+
+* **Windows Release-Build Crash on Window Close (`FileDropPlugin`)**: Removed `SetMethodCallHandler(nullptr)` from the Windows plugin destructor, which called `FlutterDesktopMessengerSetCallback` on an already-detached engine during `FlutterWindowsEngine::Stop()` and crashed release builds when the window was closed ([#1](https://github.com/infradise/file_drop/issues/1), [#2](https://github.com/infradise/file_drop/pull/2)).
+
 ## 1.0.1
 
 * **Render-Tree Visibility, Clipping & Modal Barrier Hit-Testing (`DropTarget` & `DesktopDrop`)**: Routed `DesktopDrop` hit-testing through `RendererBinding.instance.hitTestInView` (`RenderMetaData`) and `Visibility` / `TickerMode` dependency tracking so inactive `IndexedStack` tabs, `Offstage` / hidden subtrees, clipped scroll viewports, and background widgets behind modal barriers (`showDialog`) never intercept drag-and-drop events.
